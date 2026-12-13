@@ -29,6 +29,12 @@ def self_check(line: str) -> None:
 
 def main() -> None:
     self_check(REVIEW)
+    import os
+
+    os.makedirs("/output", exist_ok=True)
+    with open("/output/entry.txt", "w", encoding="utf-8") as fh:
+        fh.write(REVIEW)
+    os.chmod("/output/entry.txt", 0o644)
     print(REVIEW)
 
 
